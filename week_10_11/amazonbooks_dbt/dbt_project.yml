@@ -1,0 +1,16 @@
+name: amazonbooks_dbt
+version: '1.0.0'
+config-version: 2
+profile: amazonbooks_dbt
+model-paths: [models]
+models:
+  amazonbooks_dbt:
+    staging:
+      +schema: silver
+      +materialized: view
+    marts:
+      +schema: gold
+      +materialized: table
+    reporting:
+      +schema: reporting
+      +materialized: view

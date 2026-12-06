@@ -1,0 +1,189 @@
+version: 2
+models:
+  - name: sdim_category
+    columns:
+      - name: category_id
+        data_tests: [not_null, unique]
+  - name: sdim_supplier
+    columns:
+      - name: supplier_id
+        data_tests: [not_null, unique]
+  - name: dim_employee
+    columns:
+      - name: employee_id
+        data_tests: [not_null, unique]
+  - name: dim_shipper
+    columns:
+      - name: shipper_id
+        data_tests: [not_null, unique]
+  - name: dim_product
+    columns:
+      - name: product_id
+        data_tests: [not_null, unique]
+      - name: supplier_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('sdim_supplier')
+                field: supplier_id
+      - name: category_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('sdim_category')
+                field: category_id
+  - name: sdim_country
+    columns:
+      - name: country_id
+        data_tests: [not_null, unique]
+  - name: sdim_city
+    columns:
+      - name: city_id
+        data_tests: [not_null, unique]
+  - name: sdim_address
+    columns:
+      - name: address_id
+        data_tests: [not_null, unique]
+  - name: dim_customer
+    columns:
+      - name: customer_id
+        data_tests: [not_null, unique]
+      - name: country_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('sdim_country')
+                field: country_id
+      - name: city_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('sdim_city')
+                field: city_id
+      - name: address_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('sdim_address')
+                field: address_id
+  - name: sdim_day
+    columns:
+      - name: day_id
+        data_tests: [not_null, unique]
+  - name: sdim_month
+    columns:
+      - name: month_id
+        data_tests: [not_null, unique]
+  - name: sdim_quarter
+    columns:
+      - name: quarter_id
+        data_tests: [not_null, unique]
+  - name: dim_date
+    columns:
+      - name: date_id
+        data_tests: [not_null, unique]
+      - name: day_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('sdim_day')
+                field: day_id
+      - name: month_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('sdim_month')
+                field: month_id
+      - name: quarter_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('sdim_quarter')
+                field: quarter_id
+  - name: sdim_hour
+    columns:
+      - name: hour_id
+        data_tests: [not_null, unique]
+  - name: sdim_part_of_day
+    columns:
+      - name: part_id
+        data_tests: [not_null, unique]
+  - name: dim_time
+    columns:
+      - name: time_id
+        data_tests: [not_null, unique]
+      - name: hour_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('sdim_hour')
+                field: hour_id
+      - name: part_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('sdim_part_of_day')
+                field: part_id
+  - name: fact_orders
+    columns:
+      - name: order_detail_id
+        data_tests: [not_null, unique]
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_id
+      - name: employee_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_employee')
+                field: employee_id
+      - name: shipper_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_shipper')
+                field: shipper_id
+      - name: date_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_id
+      - name: time_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_time')
+                field: time_id
+      - name: product_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_id
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id

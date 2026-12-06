@@ -1,0 +1,12 @@
+movielens_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      port: 5432
+      user: postgres
+      password: "{{ env_var('MOVIELENS_DB_PASSWORD') }}"
+      dbname: movielens_elt
+      schema: movielens
+      threads: 2
