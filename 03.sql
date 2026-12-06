@@ -1,4 +1,4 @@
--- Active: 1790517270206@@127.0.0.1@5432@retail
+-- Active: 1790517270206@@127.0.0.1@5432@superstore
 CREATE DATABASE retail;
 
 CREATE TABLE retail_sales (
